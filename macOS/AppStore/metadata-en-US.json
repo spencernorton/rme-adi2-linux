@@ -10,10 +10,10 @@
     "bundle_identifier": "tech.norvi.ADI2Companion",
     "minimum_macos": "14.0",
     "version": "1.0.0",
-    "build": "2",
+    "build": "3",
     "copyright": "2026 Spencer Norton",
     "sku": "tech.norvi.adi2companion.mac",
-    "build_status": "Planned scope change; not yet built, signed, uploaded or hardware-qualified"
+    "build_status": "Build 3 adds Window menu / Dock main-window reopening and updates Support and Privacy URLs to norvitech.com"
   },
   "localization": {
     "locale": "en-US",
@@ -25,9 +25,9 @@
     "review_notes": "PREPARATION STATUS\nThese notes describe planned version 1.0.0 build 2, which has not yet been built, signed, uploaded or hardware-qualified. Build 1 was delivered, processed and attached to the existing version draft with two screenshots and a physical-camera hardware interaction video. No App Review submission or public release has occurred. Reconcile these notes and assets with the final validated build before submission.\n\nADI-2 Companion is an independent local macOS EQ editor and USB MIDI controller for ADI-2 DAC owners and people preparing five-band EQ profiles offline. It is a paid upfront, one-time purchase with no in-app purchases or subscriptions. It is not RME's official Remote application. The icon and interface artwork are original.\n\nNo account or reviewer login is needed. There is no subscription flow, network backend, audio capture, privileged helper or driver installer. The app uses App Sandbox and user-selected file read/write access. Its local profile library stays inside its sandbox container.\n\nWITHOUT HARDWARE\nChoose Explore demo in the sidebar, or Device > Explore Demo in the menu bar. Keep the demo banner visible. Select an output and edit the EQ bands; Apply in demo updates simulated state only. Import/Export and local profile Save/Load use local files. Choose Local profiles in the sidebar to open the Profiles page. Loading a local profile creates a draft and sends no MIDI.\n\nWITH HARDWARE\nUse a physical ADI-2 DAC connected to the Mac by USB. Enable MIDI Control on the device; the menu wording depends on firmware. Select the DAC's MIDI endpoint and click Connect. Fresh output/EQ state is read before writes are enabled. Sync reads hardware settings again. Output volume and enabled live parameter controls write immediately. EQ band edits remain drafts until Apply EQ to Both Channels is chosen.\n\nVALIDATION RECORDED\nOn Apple silicon and macOS 27.2, the physical DAC completed discovery, fresh 219-parameter reads and a 0.1 dB Phones-volume reduction/restoration with readback. The owner confirmed smooth physical-knob feedback. Distribution-signed build 1 passed a neutral EQ Apply and fresh readback. Firmware was observed at USB 80 / DSP 55 and later USB 81 / DSP 62. These observations do not qualify Pro/2/4 hardware, Intel runtime, unplug/replug, every parameter or arbitrary EQ transitions, and they do not validate the build 2 scope change.\n\nThe first paid Mac release excludes persistent device preset/setup operations. Include the exact final app revision, tested Mac/OS/device/firmware list, required hardware video and actual review contact in the finished submission."
   },
   "candidate_urls": {
-    "support": "https://github.com/spencernorton/rme-adi2-linux/blob/main/macOS/SUPPORT.md",
-    "privacy_policy": "https://github.com/spencernorton/rme-adi2-linux/blob/main/macOS/PRIVACY.md",
-    "marketing": "https://github.com/spencernorton/rme-adi2-linux/blob/main/macOS/README.md"
+    "support": "https://norvitech.com/adi2-companion/support/",
+    "privacy_policy": "https://norvitech.com/adi2-companion/privacy/",
+    "marketing": "https://norvitech.com/adi2-companion/"
   },
   "url_validation": {
     "checked_date": "2026-11-11",

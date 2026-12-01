@@ -148,11 +148,11 @@ planned build 2 scope and must not be presented as the already uploaded build 1.
 | Subtitle | Parametric EQ and MIDI control |
 | Primary category | Music |
 | Bundle ID | `tech.norvi.ADI2Companion` |
-| Version / planned build | 1.0.0 / 2 |
+| Version / planned build | 1.0.0 / 3 |
 | Base price | USD 15.00 upfront, one time; no in-app purchases or subscriptions |
-| Support URL | https://github.com/spencernorton/rme-adi2-linux/blob/main/macOS/SUPPORT.md |
-| Privacy URL | https://github.com/spencernorton/rme-adi2-linux/blob/main/macOS/PRIVACY.md |
-| Marketing URL | https://github.com/spencernorton/rme-adi2-linux/blob/main/macOS/README.md |
+| Support URL | https://norvitech.com/adi2-companion/support/ |
+| Privacy URL | https://norvitech.com/adi2-companion/privacy/ |
+| Marketing URL | https://norvitech.com/adi2-companion/ |
 
 The listing covers five-band drafts, response graphs, imports with warnings,
 local profiles, offline/demo use, and live DAC EQ/volume controls. It does not

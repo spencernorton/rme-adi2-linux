@@ -345,6 +345,18 @@ func XCTUnwrap<T>(_ value:T?,file:StaticString=#filePath,line:UInt=#line) throws
         model.applyProfile()
         XCTAssertEqual(fake.sent.count,1)
     }
+    func testAppLinksAndWindowReopenDelegate() async throws {
+        XCTAssertEqual(ADI2AppLinks.mainWindowID, "main")
+        XCTAssertEqual(ADI2AppLinks.supportURL.absoluteString, "https://norvitech.com/adi2-companion/support/")
+        XCTAssertEqual(ADI2AppLinks.privacyURL.absoluteString, "https://norvitech.com/adi2-companion/privacy/")
+        let delegate = ADI2AppDelegate()
+        var reopenCount = 0
+        delegate.reopenMainWindow = { reopenCount += 1 }
+        XCTAssertTrue(delegate.handleReopen(hasVisibleWindows: true))
+        XCTAssertEqual(reopenCount, 0)
+        XCTAssertTrue(delegate.handleReopen(hasVisibleWindows: false))
+        XCTAssertEqual(reopenCount, 1)
+    }
 }
 
 #if !canImport(XCTest)
@@ -369,7 +381,8 @@ func XCTUnwrap<T>(_ value:T?,file:StaticString=#filePath,line:UInt=#line) throws
         try await tests.testRightEQSurfaceAndWriteGuardExcludeSharedControls()
         try await tests.testStoreReleaseBlocksDeviceMemoryAndKeepsLiveControlAndLocalProfiles()
         try await tests.testDeviceRemovalRevokesWriteReadiness()
-        print("AppModel: 18 cases, \(assertionCount) assertions, \(failureCount) failures")
+        try await tests.testAppLinksAndWindowReopenDelegate()
+        print("AppModel: 19 cases, \(assertionCount) assertions, \(failureCount) failures")
         if failureCount > 0 {exit(1)}
     }
 }

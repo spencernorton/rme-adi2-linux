@@ -5,6 +5,29 @@ import ADI2Core
 
 typealias ParameterKey = ParameterAddress
 
+enum ADI2AppLinks {
+    static let mainWindowID = "main"
+    static let supportURL = URL(string: "https://norvitech.com/adi2-companion/support/")!
+    static let privacyURL = URL(string: "https://norvitech.com/adi2-companion/privacy/")!
+}
+
+@MainActor
+final class ADI2AppDelegate: NSObject, NSApplicationDelegate {
+    var reopenMainWindow: (() -> Void)?
+    var didApplyLaunchArguments = false
+
+    func handleReopen(hasVisibleWindows: Bool) -> Bool {
+        if !hasVisibleWindows {
+            reopenMainWindow?()
+        }
+        return true
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        handleReopen(hasVisibleWindows: flag)
+    }
+}
+
 /// The first Store release exposes live control and local profiles only.
 /// Internal memory protocol coverage opts in explicitly through fake transports.
 struct ReleaseCapabilities: Sendable {
