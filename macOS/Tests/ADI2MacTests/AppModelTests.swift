@@ -350,6 +350,7 @@ func XCTUnwrap<T>(_ value:T?,file:StaticString=#filePath,line:UInt=#line) throws
         XCTAssertEqual(ADI2AppLinks.supportURL.absoluteString, "https://norvitech.com/adi2-companion/support/")
         XCTAssertEqual(ADI2AppLinks.privacyURL.absoluteString, "https://norvitech.com/adi2-companion/privacy/")
         let delegate = ADI2AppDelegate()
+        XCTAssertFalse(delegate.shouldTerminateAfterLastWindowClosed())
         var reopenCount = 0
         delegate.reopenMainWindow = { reopenCount += 1 }
         XCTAssertTrue(delegate.handleReopen(hasVisibleWindows: true))

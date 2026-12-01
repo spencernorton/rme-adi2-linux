@@ -11,7 +11,10 @@ import AppKit
             ControlView(model: model)
                 .onAppear {
                     let open = openWindow
-                    appDelegate.reopenMainWindow = { open(id: ADI2AppLinks.mainWindowID) }
+                    appDelegate.reopenMainWindow = {
+                        open(id: ADI2AppLinks.mainWindowID)
+                        NSApp.activate(ignoringOtherApps: true)
+                    }
                     if !appDelegate.didApplyLaunchArguments {
                         appDelegate.didApplyLaunchArguments = true
                         if ProcessInfo.processInfo.arguments.contains("--demo") {
@@ -21,21 +24,27 @@ import AppKit
                 }
         }
         .defaultSize(width: 1120, height: 800)
-        .keyboardShortcut("0", modifiers: .command)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("Show Main Window") {
-                    openWindow(id: ADI2AppLinks.mainWindowID)
+                    reopenMainWindow()
                 }
                 .keyboardShortcut("n", modifiers: .command)
                 Divider()
                 Button("Import EQ…") {
-                    openWindow(id: ADI2AppLinks.mainWindowID)
+                    reopenMainWindow()
                     model.importProfile()
                 }
                 .keyboardShortcut("o")
                 Button("Export Profile…", action: model.exportProfile)
                     .keyboardShortcut("s", modifiers: [.command, .shift])
+            }
+            CommandGroup(after: .windowList) {
+                Divider()
+                Button("ADI-2 Companion") {
+                    reopenMainWindow()
+                }
+                .keyboardShortcut("0", modifiers: .command)
             }
             CommandMenu("Device") {
                 Button("Sync from Device", action: model.sync)
@@ -53,6 +62,11 @@ import AppKit
                 Button("Privacy Policy") { showPrivacy() }
             }
         }
+    }
+
+    private func reopenMainWindow() {
+        openWindow(id: ADI2AppLinks.mainWindowID)
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     private func showPrivacy() {

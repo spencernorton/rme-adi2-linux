@@ -16,6 +16,14 @@ final class ADI2AppDelegate: NSObject, NSApplicationDelegate {
     var reopenMainWindow: (() -> Void)?
     var didApplyLaunchArguments = false
 
+    func shouldTerminateAfterLastWindowClosed() -> Bool {
+        false
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        shouldTerminateAfterLastWindowClosed()
+    }
+
     func handleReopen(hasVisibleWindows: Bool) -> Bool {
         if !hasVisibleWindows {
             reopenMainWindow?()
