@@ -11,7 +11,7 @@ This is independent software, not affiliated with or endorsed by RME.
 
 Version 1.0.0 is available on the
 [Mac App Store](https://apps.apple.com/app/adi-2-companion/id6833483479?mt=12)
-($15 one-time, macOS 14+, RME ADI-2 DAC) with documentation and setup guidance
+($1.99 one-time, macOS 14+, RME ADI-2 DAC) with documentation and setup guidance
 at [norvitech.com/adi2-companion](https://norvitech.com/adi2-companion/).
 
 - A main volume fader that smoothly follows hardware knob updates, with direct

@@ -1,7 +1,7 @@
 # ADI-2 Control for Linux
 
 **Native macOS app:** [ADI-2 Companion](https://apps.apple.com/app/adi-2-companion/id6833483479?mt=12)
-is available on the Mac App Store ($15 one-time, macOS 14+) with a native
+is available on the Mac App Store ($1.99 one-time, macOS 14+) with a native
 SwiftUI/CoreMIDI interface, direct Equalizer APO / AutoEQ / REW / CSV import
 with 5-band review, and sandboxed packaging. See
 [norvitech.com/adi2-companion](https://norvitech.com/adi2-companion/) and
